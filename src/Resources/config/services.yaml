@@ -1,0 +1,37 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    InSquare\OpendxpCommentsBundle\:
+        resource: '../../'
+        exclude:
+            - '../../DependencyInjection/'
+            - '../../Controller/'
+            - '../../Message/'
+            - '../../Model/'
+            - '../../Resources/'
+            - '../../Form/*Event.php'
+            - '../../InSquareOpendxpCommentsBundle.php'
+
+    InSquare\OpendxpCommentsBundle\Controller\:
+        resource: '../../Controller/'
+        exclude:
+            - '../../Controller/Frontend/CommentAuthor.php'
+        tags: ['controller.service_arguments']
+        public: true
+
+    InSquare\OpendxpCommentsBundle\Installer:
+        public: true
+        arguments:
+            $bundle: '@in_square_opendxp_comments.bundle'
+
+    in_square_opendxp_comments.bundle:
+        class: InSquare\OpendxpCommentsBundle\InSquareOpendxpCommentsBundle
+        factory: ['@kernel', getBundle]
+        arguments: [InSquareOpendxpCommentsBundle]
+
+    InSquare\OpendxpCommentsBundle\Service\CommentsConfig:
+        arguments:
+            $config: '%in_square_opendxp_comments%'

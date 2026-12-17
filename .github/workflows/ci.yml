@@ -1,0 +1,25 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+    contents: read
+
+jobs:
+    smoke:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  extensions: curl, dom, exif, fileinfo, gd, iconv, intl, mbstring, pdo_mysql, simplexml, xml, xmlreader, xmlwriter, zip, zlib
+                  tools: composer:v2
+                  coverage: none
+            - run: composer validate --strict --no-check-publish
+            - run: composer install --prefer-dist --no-interaction --no-plugins --no-scripts
+            - run: find src tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+            - run: php tests/smoke.php
+            - run: node --check src/Resources/public/js/opendxp/startup.js

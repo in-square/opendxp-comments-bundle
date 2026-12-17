@@ -1,0 +1,21 @@
+comment:
+    heading: Comments
+    author_name: Name
+    author_email: E-mail
+    content: Comment
+    subscribe: Notify me about replies
+    website: Website
+    send: Add comment
+    send_reply: Send reply
+    admin: Administrator
+    parent: Parent comment
+    open: Open comment and replies
+    all: All comments
+    back_to_subject: Back to the discussion topic
+    empty: No published comments.
+    pagination: Comment pages
+    next: Next page
+    previous: Previous page
+    unavailable: The comment could not be saved. Check the form and try again.
+    published: Your comment has been published.
+    pending: Your comment is awaiting moderation.

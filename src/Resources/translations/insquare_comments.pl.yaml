@@ -1,0 +1,21 @@
+comment:
+    heading: Komentarze
+    author_name: Nazwa autora
+    author_email: E-mail
+    content: Treść komentarza
+    subscribe: Powiadom mnie o odpowiedziach
+    website: Strona internetowa
+    send: Dodaj komentarz
+    send_reply: Wyślij odpowiedź
+    admin: Administrator
+    parent: Komentarz, na który odpowiadano
+    open: Otwórz komentarz i odpowiedzi
+    all: Wszystkie komentarze
+    back_to_subject: Wróć do tematu dyskusji
+    empty: Brak opublikowanych komentarzy.
+    pagination: Strony komentarzy
+    next: Następna strona
+    previous: Poprzednia strona
+    unavailable: Nie udało się zapisać komentarza. Sprawdź formularz i spróbuj ponownie.
+    published: Twój komentarz został opublikowany.
+    pending: Twój komentarz oczekuje na moderację.

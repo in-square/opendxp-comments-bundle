@@ -1,0 +1,54 @@
+{
+  "name": "in-square/opendxp-comments-bundle",
+  "description": "Comments bundle for OpenDXP with moderation, admin replies and notifications.",
+  "type": "opendxp-bundle",
+  "keywords": ["opendxp", "comments", "opendxp-bundle", "symfony"],
+  "license": "GPL-3.0-or-later",
+  "authors": [
+    {
+      "name": "InSquare",
+      "homepage": "https://insquare.pl/"
+    }
+  ],
+  "require": {
+    "php": "^8.3",
+    "ext-mbstring": "*",
+    "doctrine/dbal": "^3.8",
+    "nesbot/carbon": "^3.8.4",
+    "open-dxp/admin-bundle": "^1.5.9",
+    "open-dxp/opendxp": "^1.5.9",
+    "psr/log": "^3.0",
+    "symfony/config": "^7.4",
+    "symfony/console": "^7.4",
+    "symfony/dependency-injection": "^7.4",
+    "symfony/event-dispatcher": "^7.4",
+    "symfony/event-dispatcher-contracts": "^3.0",
+    "symfony/filesystem": "^7.4",
+    "symfony/form": "^7.4",
+    "symfony/framework-bundle": "^7.4",
+    "symfony/http-foundation": "^7.4",
+    "symfony/http-kernel": "^7.4",
+    "symfony/messenger": "^7.4",
+    "symfony/options-resolver": "^7.4",
+    "symfony/rate-limiter": "^7.4",
+    "symfony/routing": "^7.4",
+    "symfony/security-csrf": "^7.4",
+    "symfony/translation": "^7.4",
+    "symfony/translation-contracts": "^3.0",
+    "symfony/twig-bundle": "^7.4",
+    "symfony/validator": "^7.4",
+    "symfony/yaml": "^7.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "InSquare\\OpendxpCommentsBundle\\": "src/"
+    }
+  },
+  "extra": {
+    "opendxp": {
+      "bundles": [
+        "InSquare\\OpendxpCommentsBundle\\InSquareOpendxpCommentsBundle"
+      ]
+    }
+  }
+}

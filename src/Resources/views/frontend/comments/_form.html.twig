@@ -1,0 +1,6 @@
+{% trans_default_domain 'insquare_comments' %}
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">{{ (isReply ? 'comment.send_reply' : 'comment.send')|trans }}</button>
+{{ form_end(form) }}

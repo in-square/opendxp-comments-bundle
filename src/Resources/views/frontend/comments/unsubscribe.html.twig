@@ -1,0 +1,7 @@
+{% if confirmed %}
+    <p>{{ 'comments.unsubscribe.done'|trans({}, 'subscription') }}</p>
+{% else %}
+    <form method="post">
+        <button type="submit">{{ 'comments.unsubscribe.confirm'|trans({}, 'subscription') }}</button>
+    </form>
+{% endif %}

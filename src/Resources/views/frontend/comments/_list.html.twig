@@ -1,0 +1,28 @@
+{% trans_default_domain 'insquare_comments' %}
+
+{% if items is empty %}
+    <p>{{ 'comment.empty'|trans }}</p>
+{% else %}
+    <ol>
+        {% for comment in items %}
+            <li>
+                {% include '@InSquareOpendxpComments/frontend/comments/_comment_item.html.twig' with {comment: comment, objectId: objectId, locale: locale, showLink: true} only %}
+            </li>
+        {% endfor %}
+    </ol>
+{% endif %}
+
+{% if previousPage or nextPage or parentId %}
+    {% set query = {objectId: objectId, locale: locale, view: view, limit: limit, order: order, parentId: parentId} %}
+    <nav aria-label="{{ 'comment.pagination'|trans }}">
+        {% if parentId %}
+            <a href="{{ path('insquare_opendxp_comments_focus', {objectId: objectId, commentId: parentId, locale: locale}) ~ '#comment-' ~ parentId }}">{{ 'comment.parent'|trans }}</a>
+        {% endif %}
+        {% if previousPage %}
+            <a href="{{ path('insquare_opendxp_comments_list', query|merge({page: previousPage})) }}" rel="prev">{{ 'comment.previous'|trans }}</a>
+        {% endif %}
+        {% if nextPage %}
+            <a href="{{ path('insquare_opendxp_comments_list', query|merge({page: nextPage})) }}" rel="next">{{ 'comment.next'|trans }}</a>
+        {% endif %}
+    </nav>
+{% endif %}

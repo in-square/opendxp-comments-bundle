@@ -1,0 +1,11 @@
+in_square_opendxp_comments:
+    enabled_classes: []
+    notify_admins: true
+    auto_publish_parent_on_admin_reply: true
+    comments_root_path: '/comments'
+    moderate_guests: true
+    moderate_users: true
+    shared_discussion: false
+    disable_replies_for: []
+    max_content_length: 5000
+    rate_limit: 5

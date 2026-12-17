@@ -1,0 +1,18 @@
+{% trans_default_domain 'insquare_comments' %}
+
+<article id="comment-{{ comment.id }}">
+    <strong>{{ comment.authorName }}</strong>
+    {% if comment.authorType == 'admin' %}
+        <span>{{ 'comment.admin'|trans }}</span>
+    {% endif %}
+    {% if comment.createdAt %}
+        <time datetime="{{ comment.createdAt }}">{{ comment.createdAt|date('Y-m-d H:i') }}</time>
+    {% endif %}
+    {% if comment.parentId %}
+        <a href="{{ path('insquare_opendxp_comments_focus', {objectId: objectId, commentId: comment.parentId, locale: locale}) ~ '#comment-' ~ comment.parentId }}">{{ 'comment.parent'|trans }}</a>
+    {% endif %}
+    <p>{{ comment.content|nl2br }}</p>
+    {% if showLink %}
+        <a href="{{ path('insquare_opendxp_comments_focus', {objectId: objectId, commentId: comment.id, locale: locale}) ~ '#comment-' ~ comment.id }}">{{ 'comment.open'|trans }}</a>
+    {% endif %}
+</article>

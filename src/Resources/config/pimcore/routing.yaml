@@ -1,0 +1,14 @@
+insquare_opendxp_comments_admin:
+    resource: "../../../Controller/Admin/"
+    type: attribute
+    prefix: /admin/bundle/insquare-comments
+    options:
+        expose: true
+
+insquare_opendxp_comments_frontend:
+    resource: "../../../Controller/Frontend/"
+    type: attribute
+
+insquare_opendxp_comments_subscriptions:
+    resource: "../../../Controller/Subscription/"
+    type: attribute

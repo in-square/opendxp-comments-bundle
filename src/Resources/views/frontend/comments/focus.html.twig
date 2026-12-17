@@ -1,0 +1,17 @@
+{% trans_default_domain 'insquare_comments' %}
+
+<section aria-label="{{ 'comment.heading'|trans }}">
+    <p>
+        <a href="{{ path('insquare_opendxp_comments_widget', {objectId: objectId, locale: locale}) }}">{{ 'comment.all'|trans }}</a>
+        {% if subjectUrl %}
+            <a href="{{ subjectUrl }}">{{ 'comment.back_to_subject'|trans }}</a>
+        {% endif %}
+    </p>
+
+    {% include '@InSquareOpendxpComments/frontend/comments/_messages.html.twig' only %}
+    {% include '@InSquareOpendxpComments/frontend/comments/_comment_item.html.twig' with {comment: comment, objectId: objectId, locale: locale, showLink: false} only %}
+    {% if form %}
+        {% include '@InSquareOpendxpComments/frontend/comments/_form.html.twig' with {form: form, isReply: true} only %}
+    {% endif %}
+    {% include '@InSquareOpendxpComments/frontend/comments/_list.html.twig' with listing only %}
+</section>

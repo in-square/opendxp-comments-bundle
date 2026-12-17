@@ -1,0 +1,11 @@
+{% trans_default_domain 'insquare_comments' %}
+
+<section aria-label="{{ 'comment.heading'|trans }}">
+    {% if subjectUrl %}
+        <p><a href="{{ subjectUrl }}">{{ 'comment.back_to_subject'|trans }}</a></p>
+    {% endif %}
+
+    {% include '@InSquareOpendxpComments/frontend/comments/_messages.html.twig' only %}
+    {% include '@InSquareOpendxpComments/frontend/comments/_form.html.twig' with {form: form, isReply: false} only %}
+    {% include '@InSquareOpendxpComments/frontend/comments/_list.html.twig' with listing only %}
+</section>
