@@ -6,17 +6,20 @@ namespace InSquare\OpendxpCommentsBundle;
 
 use InSquare\OpendxpCommentsBundle\Service\CommentsConfig;
 use OpenDxp\Extension\Bundle\Installer\SettingsStoreAwareInstaller;
+use OpenDxp\Helper\Mail as MailHelper;
 use OpenDxp\Model\DataObject;
 use OpenDxp\Model\DataObject\ClassDefinition;
 use OpenDxp\Model\DataObject\ClassDefinition\Data;
 use OpenDxp\Model\DataObject\ClassDefinition\Layout\Panel;
 use OpenDxp\Model\DataObject\Folder;
 use OpenDxp\Model\DataObject\Service as DataObjectService;
+use OpenDxp\Model\Document\Email;
 use OpenDxp\Model\User\Permission\Definition;
 use OpenDxp\Model\WebsiteSetting;
 use RuntimeException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpKernel\Bundle\BundleInterface;
+use Symfony\Component\Mime\Address;
 
 final class Installer extends SettingsStoreAwareInstaller
 {
@@ -260,14 +263,26 @@ final class Installer extends SettingsStoreAwareInstaller
         }
 
         foreach ([
-            'comments_admin_emails',
             'comments_publish_email_document',
             'comments_pending_email_document',
             'comments_reply_email_document',
         ] as $name) {
-            if (!WebsiteSetting::getByName($name) instanceof WebsiteSetting) {
-                (new WebsiteSetting())->setName($name)->setType('text')->setData('')->save();
+            $setting = WebsiteSetting::getByName($name) ?? (new WebsiteSetting())->setName($name);
+
+            if ('document' !== $setting->getType()) {
+                $legacyPath = 'text' === $setting->getType() ? trim((string) $setting->getData()) : '';
+                $document = '' !== $legacyPath ? Email::getByPath($legacyPath) : null;
+                $setting->setType('document')->setData($document)->save();
             }
+        }
+
+        $legacyRecipients = WebsiteSetting::getByName('comments_admin_emails');
+        $pendingEmail = WebsiteSetting::getByName('comments_pending_email_document')?->getData();
+
+        if (null !== $legacyRecipients
+            && ('' === trim((string) $legacyRecipients->getData())
+                || ($pendingEmail instanceof Email && $this->hasValidToRecipients($pendingEmail)))) {
+            $legacyRecipients->delete();
         }
 
         $projectRoot = \defined('OPENDXP_PROJECT_ROOT') ? (string) OPENDXP_PROJECT_ROOT : dirname(__DIR__, 4);
@@ -276,5 +291,20 @@ final class Installer extends SettingsStoreAwareInstaller
         if (!is_file($target)) {
             (new Filesystem())->copy(__DIR__ . '/Resources/config/install/default_config.yaml', $target);
         }
+    }
+
+    private function hasValidToRecipients(Email $document): bool
+    {
+        $recipients = MailHelper::parseEmailAddressField($document->getTo());
+
+        try {
+            foreach ($recipients as $recipient) {
+                new Address($recipient['email'], $recipient['name']);
+            }
+        } catch (\InvalidArgumentException) {
+            return false;
+        }
+
+        return [] !== $recipients;
     }
 }

@@ -16,7 +16,6 @@ use InSquare\OpendxpCommentsBundle\Subject\CommentSubjectResolver;
 use OpenDxp\Cache\RuntimeCache;
 use OpenDxp\Mail;
 use OpenDxp\Model\DataObject\Concrete;
-use OpenDxp\Model\Document\Email;
 use OpenDxp\Model\Version;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\UriSigner;
@@ -71,16 +70,8 @@ final readonly class CommentNotificationHandler
                 return;
             }
 
-            $emails = $this->settings->getAdminEmails();
-
-            if ([] === $emails) {
-                $this->logger->debug('Comment notification has no configured administrator recipients.');
-
-                return;
-            }
-
             $parameters['adminPath'] = '/admin/login/deeplink?object_' . $comment->getId() . '_object';
-            $this->send($type, $emails, $parameters);
+            $this->send($type, $parameters);
 
             return;
         }
@@ -103,7 +94,7 @@ final readonly class CommentNotificationHandler
             $email = $this->email($comment);
 
             if (null !== $email) {
-                $this->send($type, [$email], $parameters);
+                $this->send($type, $parameters, $email);
             }
 
             return;
@@ -136,7 +127,7 @@ final readonly class CommentNotificationHandler
             ['commentId' => $parent->getId()],
             UrlGeneratorInterface::ABSOLUTE_URL,
         ));
-        $this->send($type, [$email], $parameters);
+        $this->send($type, $parameters, $email);
     }
 
     private function notifyNewlyVisibleComments(Concrete $root, string $locale): void
@@ -208,25 +199,29 @@ final readonly class CommentNotificationHandler
         return null !== $email && filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : null;
     }
 
-    /** @param list<string> $emails */
-    private function send(string $type, array $emails, array $parameters): void
+    private function send(string $type, array $parameters, ?string $email = null): void
     {
-        $path = $this->settings->getEmailDocumentPath($type);
-        $document = null !== $path ? Email::getByPath($path) : null;
+        $document = $this->settings->getEmailDocument($type);
 
-        if (!$document instanceof Email) {
+        if (null === $document) {
             $this->logger->debug('Comment notification has no configured email document.', ['notificationType' => $type]);
 
             return;
         }
 
-        foreach ($emails as $email) {
-            (new Mail())
-                ->clearRecipients()
-                ->setDocument($document)
-                ->setParams($parameters)
-                ->addTo($email)
-                ->send();
+        $mail = new Mail();
+        if (null !== $email) {
+            $mail->clearRecipients()->addTo($email);
         }
+
+        $mail->setDocument($document)->setParams($parameters);
+
+        if ([] === $mail->getTo()) {
+            $this->logger->debug('Comment notification has no configured recipients in the email document To field.');
+
+            return;
+        }
+
+        $mail->send();
     }
 }
